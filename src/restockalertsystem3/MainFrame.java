@@ -612,30 +612,37 @@ public class MainFrame extends JFrame {
     }
     
     private JButton createModernButton(String text, Color bgColor, int width, int height) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        button.setForeground(Color.WHITE);
-        button.setBackground(bgColor);
-        button.setBorder(new EmptyBorder(8, 16, 8, 16));
-        button.setFocusPainted(false);
-        button.setPreferredSize(new Dimension(width, height));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    JButton button = new JButton(text);
+    button.setFont(new Font("Segoe UI", Font.BOLD, 12));
+    button.setForeground(Color.WHITE);
+    button.setBackground(bgColor);
+    button.setBorder(new EmptyBorder(8, 16, 8, 16));
+    button.setFocusPainted(false);
+    
+    // FIX 1: Force the custom color to be painted
+    button.setOpaque(true); 
+    
+    // FIX 2 (Optional but recommended for modern look):
+    button.setBorderPainted(false); 
+    
+    button.setPreferredSize(new Dimension(width, height));
+    button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    
+    // Add hover effect
+    button.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseEntered(MouseEvent e) {
+            button.setBackground(bgColor.darker());
+        }
         
-        // Add hover effect
-        button.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                button.setBackground(bgColor.darker());
-            }
-            
-            @Override
-            public void mouseExited(MouseEvent e) {
-                button.setBackground(bgColor);
-            }
-        });
-        
-        return button;
-    }
+        @Override
+        public void mouseExited(MouseEvent e) {
+            button.setBackground(bgColor);
+        }
+    });
+    
+    return button;
+}
     
     private void filterTable() {
         String searchText = searchField.getText().toLowerCase();
