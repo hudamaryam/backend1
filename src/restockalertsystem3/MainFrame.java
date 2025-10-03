@@ -1054,7 +1054,7 @@ public class MainFrame extends JFrame {
         
         if (result == JOptionPane.YES_OPTION) {
             dispose();
-            new LoginPage();
+            new Loginpge();
         }
     }
     
