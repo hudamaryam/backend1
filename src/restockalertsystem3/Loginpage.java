@@ -123,6 +123,17 @@ public class LoginPage extends JFrame {
         }
         
         if (email.equals(VALID_EMAIL) && password.equals(VALID_PASSWORD)) {
+        
+        // CRITICAL STEP: Test database connectivity
+        if (!DatabaseConnection.testConnection()) {
+            statusLabel.setText("Database Connection FAILED! Check config.");
+            statusLabel.setForeground(Color.RED);
+            JOptionPane.showMessageDialog(this, 
+                "ERROR: Cannot connect to MySQL. Check DatabaseConfig.java and ensure MySQL is running.", 
+                "Database Error", JOptionPane.ERROR_MESSAGE);
+            return; // Stop execution if connection fails
+        }
+        
             statusLabel.setText("Login successful! Opening main system...");
             statusLabel.setForeground(Color.GREEN);
             
