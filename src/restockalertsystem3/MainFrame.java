@@ -692,7 +692,9 @@ public class MainFrame extends JFrame {
             }catch (Exception ex) {
              JOptionPane.showMessageDialog(this, "Input Error: " + ex.getMessage());
         }
+        }
     }
+     
     
     private void sellProduct() {
         if (products.isEmpty()) {
