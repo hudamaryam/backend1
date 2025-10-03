@@ -50,7 +50,8 @@ public class MainFrame extends JFrame {
         
         // Set modern look and feel
         try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeel());
+           String className = UIManager.getSystemLookAndFeelClassName();
+        UIManager.setLookAndFeel(className);
         } catch (Exception e) {
             e.printStackTrace();
         }
