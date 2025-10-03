@@ -23,6 +23,9 @@ public class ProductDAO {
             return rowsAffected > 0;
             
         } catch (SQLException e) {
+            System.err.println("SQL ERROR CODE: " + e.getErrorCode());
+            System.err.println("SQL STATE: " + e.getSQLState());
+
             e.printStackTrace();
             return false;
         }
